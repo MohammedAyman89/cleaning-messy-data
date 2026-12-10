@@ -15,8 +15,8 @@ OrderID,Customer,City,OrderDate,Price,Quantity,Category
 1014,Laila,CAIRO,17 Jan 2026,1600,2,Electronics
 1015,Amr,Giza,2026-01-18,"$3,200",1,Furniture
 1016,Farah,alexandria,19/01/2026,1100,3,Clothing
-1017,Ahmed,Cairo,2026-01-05,1500,2,Electronics
-1018,Mona,GIZA,05/01/2026,"$2,500",1,Furniture
+1001,Ahmed,Cairo,2026-01-05,1500,2,Electronics
+1002,Mona,GIZA,05/01/2026,"$2,500",1,Furniture
 1019,Peter,Aswan,2026-01-20,500,2,Electronics
 1020,Mariam,CAIRO,21-01-2026,1400,1,Clothing
 1021,Youssef,Giza,2026/01/22,"2,750",2,Furniture
