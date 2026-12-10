@@ -31,6 +31,6 @@ def inspect_csv(file_path):
     except Exception as e:
         print(f"An error occurred while inspecting the CSV file: {e}")
         
-inspect_csv("messy-data.csv")
+inspect_csv("data/raw/messy-data.csv")
         
         
