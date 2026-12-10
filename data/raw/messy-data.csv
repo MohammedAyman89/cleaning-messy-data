@@ -1,0 +1,26 @@
+OrderID,Customer,City,OrderDate,Price,Quantity,Category
+1001,Ahmed,Cairo,2026-01-05,1500,2,Electronics
+1002,Mona,GIZA,05/01/2026,"$2,500",1,Furniture
+1003,Omar,alexandria,Jan 7 2026,750,3,Electronics
+1004,Sara,CAIRO,2026/01/08,1200,2,Clothing
+1005,Khaled,Giza,08-01-2026,950,1,Furniture
+1006,Nour,Alexandria,2026-01-09,"1,800 EGP",2,Electronics
+1007,Ali,cairo,10/01/2026,600,4,Clothing
+1008,Yasmin,GIZA,"January 11, 2026",2100,1,Furniture
+1009,Mostafa,Alexandria,2026-01-12,850,2,Electronics
+1010,Salma,Cairo,13-01-2026,1300,1,Clothing
+1011,Karim,,2026-01-14,700,2,Electronics
+1012,Dina,Giza,15/01/2026,,1,Furniture
+1013,Hany,Alexandria,2026-01-16,900,,Clothing
+1014,Laila,CAIRO,17 Jan 2026,1600,2,Electronics
+1015,Amr,Giza,2026-01-18,"$3,200",1,Furniture
+1016,Farah,alexandria,19/01/2026,1100,3,Clothing
+1017,Ahmed,Cairo,2026-01-05,1500,2,Electronics
+1018,Mona,GIZA,05/01/2026,"$2,500",1,Furniture
+1019,Peter,Aswan,2026-01-20,500,2,Electronics
+1020,Mariam,CAIRO,21-01-2026,1400,1,Clothing
+1021,Youssef,Giza,2026/01/22,"2,750",2,Furniture
+1022,Nada,Alexandria,Jan 23 2026,800,3,Electronics
+1023,Samir,cairo,24/01/2026,950,1,Clothing
+1024,Reem,,2026-01-25,1250,2,Furniture
+1025,Tarek,Aswan,26-01-2026,,"",Electronics
