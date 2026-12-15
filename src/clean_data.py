@@ -24,17 +24,8 @@ def clean_date(dataframe):
     Cleans the 'OrderDate' column by converting it to datetime format.
     """
     df = dataframe
-    df['OrderDate'] = pd.to_datetime(df['OrderDate'].str.strip(), format='mixed')
-    return df
-
-def handling_missing_values(dataframe):
-    """
-    Handles missing values in the DataFrame by replacing them with a default value.
-    """
-    df = dataframe
-    df['City'] = df['City'].fillna('Unknown')
-    # df['Price'] = df['Price'].fillna(None)
-    # df['Quantity'] = df['Quantity'].fillna(None)
+    df['OrderDate'] = pd.to_datetime(df['OrderDate'].str.strip(), format='mixed', errors='coerce')
+    df['OrderDate'] = df['OrderDate'].dt.strftime('%Y-%m-%d')
     return df
 
 def remove_duplicates(dataframe):
@@ -53,10 +44,18 @@ if __name__ == "__main__":
     df = casing_spacing(df)
     df = turn_price_to_number(df)
     df = clean_date(df)
-    df = handling_missing_values(df)
     df = remove_duplicates(df)
+    
     print("Data cleaning completed. Here's the cleaned DataFrame:")
-    print(df)
     # Save the cleaned DataFrame to a new Parquet file
     df.to_parquet("data/clean/cleaned_data.parquet", index=False)
 
+    read_parquet = pd.read_parquet("data/clean/cleaned_data.parquet")
+    for column in read_parquet.columns:
+        print(f"Column: {column}")
+        print(f"Data type: {read_parquet[column].dtype}")
+        print(f"Missing values: {read_parquet[column].isna().sum()}")
+        print(f"Duplicate values: {read_parquet[column].duplicated().sum()}")
+        print("-" * 40)
+
+    
