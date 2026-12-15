@@ -3,3 +3,5 @@ __pycache__/
 .env
 #vscode specific for my machine
 .vscode/
+data/clean/
+
