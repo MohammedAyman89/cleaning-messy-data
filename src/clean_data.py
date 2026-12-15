@@ -21,11 +21,18 @@ def turn_price_to_number(dataframe):
 
 def clean_date(dataframe):
     """
-    Cleans the 'OrderDate' column by converting it to datetime format.
+    Cleans the 'OrderDate' column by converting it to datetime format, make the whole column in the same format and handle any errors by coercing them to NaT.
     """
     df = dataframe
     df['OrderDate'] = pd.to_datetime(df['OrderDate'].str.strip(), format='mixed', errors='coerce')
-    df['OrderDate'] = df['OrderDate'].dt.strftime('%Y-%m-%d')
+    return df
+
+def quantity_to_integer(dataframe):
+    """
+    Cleans the 'Quantity' column by converting it to integer type.
+    """
+    df = dataframe
+    df['Quantity'] = pd.to_numeric(df['Quantity'], errors='coerce').astype('Int64')
     return df
 
 def remove_duplicates(dataframe):
@@ -44,6 +51,7 @@ if __name__ == "__main__":
     df = casing_spacing(df)
     df = turn_price_to_number(df)
     df = clean_date(df)
+    df = quantity_to_integer(df)
     df = remove_duplicates(df)
     
     print("Data cleaning completed. Here's the cleaned DataFrame:")
@@ -55,7 +63,9 @@ if __name__ == "__main__":
         print(f"Column: {column}")
         print(f"Data type: {read_parquet[column].dtype}")
         print(f"Missing values: {read_parquet[column].isna().sum()}")
-        print(f"Duplicate values: {read_parquet[column].duplicated().sum()}")
         print("-" * 40)
-
     
+    #The whole row duplicates count
+    print(f"Duplicate rows count: {read_parquet.duplicated().sum()}")
+
+
