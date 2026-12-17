@@ -1,5 +1,5 @@
 import pandas as pd
-
+from pathlib import Path
 
 def casing_spacing(dataframe):
     """
@@ -59,11 +59,11 @@ if __name__ == "__main__":
     df = clean_date(df)
     df = quantity_to_integer(df)
     df = remove_duplicates(df)
-    
+    Path("data/clean").mkdir(parents=True, exist_ok=True)
     print("Data cleaning completed. Here's the cleaned DataFrame:")
     # Save the cleaned DataFrame to a new Parquet file
     df.to_parquet("data/clean/cleaned_data.parquet", index=False)
-    df.to_csv("data/clean/cleaned_data.csv", index=False)
+
 
     read_parquet = pd.read_parquet("data/clean/cleaned_data.parquet")
     for column in read_parquet.columns:
