@@ -24,7 +24,13 @@ def clean_date(dataframe):
     Cleans the 'OrderDate' column by converting it to datetime format, make the whole column in the same format and handle any errors by coercing them to NaT.
     """
     df = dataframe
-    df['OrderDate'] = pd.to_datetime(df['OrderDate'].str.strip(), format='mixed', errors='coerce')
+    is_year_first = df['OrderDate'].str.strip().str.match(r'\d{4}[-/]', na=False)
+    has_letters = df['OrderDate'].str.strip().str.contains(r'[a-zA-Z]', na=False)
+    is_numeric = ~is_year_first & ~has_letters
+    parsed_years_and_letters = pd.to_datetime(df['OrderDate'].where(has_letters | is_year_first), format='mixed', errors='coerce')
+    parsed_other = pd.to_datetime(df['OrderDate'].where(is_numeric), format='mixed', dayfirst=True, errors='coerce')
+    df['OrderDate'] = parsed_years_and_letters.combine_first(parsed_other)
+    
     return df
 
 def quantity_to_integer(dataframe):
@@ -57,6 +63,7 @@ if __name__ == "__main__":
     print("Data cleaning completed. Here's the cleaned DataFrame:")
     # Save the cleaned DataFrame to a new Parquet file
     df.to_parquet("data/clean/cleaned_data.parquet", index=False)
+    df.to_csv("data/clean/cleaned_data.csv", index=False)
 
     read_parquet = pd.read_parquet("data/clean/cleaned_data.parquet")
     for column in read_parquet.columns:
@@ -64,8 +71,13 @@ if __name__ == "__main__":
         print(f"Data type: {read_parquet[column].dtype}")
         print(f"Missing values: {read_parquet[column].isna().sum()}")
         print("-" * 40)
+        
+    IDs = [1002, 1005, 1007]
+    for ID in IDs:
+        print(f"Rows with ID {ID}:")
+        print(read_parquet[read_parquet['OrderID'] == ID]['OrderDate'])
     
-    #The whole row duplicates count
+    # The whole row duplicates count
     print(f"Duplicate rows count: {read_parquet.duplicated().sum()}")
 
 
