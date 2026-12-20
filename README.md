@@ -1,5 +1,5 @@
-# Project Name
-Cleaning Messy Data: The project solves a problem of messy data in data/raw/messy-data.csv, read first using src/inspect_data.py, then cleaned using src/clean_data.py to solve messy data issues and output it to a parquet file in data/clean/cleaned_data.parquet
+# Cleaning Messy Data
+The project solves a problem of messy data in data/raw/messy-data.csv, read first using src/inspect_data.py, then cleaned using src/clean_data.py to solve messy data issues and output it to a parquet file in data/clean/cleaned_data.parquet
 ## Project Structure
 ```text
 cleaning-messy-data/
