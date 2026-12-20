@@ -27,6 +27,8 @@ cleaning-messy-data/
 
 2. Install dependencies:
     ```bash
+    python3 -m venv .venv
+    source .venv/bin/active
     pip install -r requirements.txt  # -r tells pip to read and install all the packages listed inside the specified file instead of installing a single package named "requirements.txt".
     ```
 
