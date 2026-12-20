@@ -71,13 +71,6 @@ if __name__ == "__main__":
         print(f"Data type: {read_parquet[column].dtype}")
         print(f"Missing values: {read_parquet[column].isna().sum()}")
         print("-" * 40)
-        
-    IDs = [1002, 1005, 1007]
-    for ID in IDs:
-        print(f"Rows with ID {ID}:")
-        print(read_parquet[read_parquet['OrderID'] == ID]['OrderDate'])
     
     # The whole row duplicates count
     print(f"Duplicate rows count: {read_parquet.duplicated().sum()}")
-
-
