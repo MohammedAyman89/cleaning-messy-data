@@ -1,6 +1,5 @@
 # Project Name
-Cleaning Messy Data: The project is about reading messy data analyze it then cleaning it using python script
-
+Cleaning Messy Data: The project solves a problem of messy data in data/raw/messy-data.csv, read first using src/inspect_data.py, then cleaned using src/clean_data.py to solve messy data issues and output it to a parquet file in data/clean/cleaned_data.parquet
 ## Project Structure
 
 cleaning-messy-data/
@@ -15,7 +14,7 @@ cleaning-messy-data/
 ├── requirements.txt        # Python dependencies
 └── README.md               # Project documentation
 
-## Prerequisties 
+## Prerequisites 
 * Python 3.14.4
 
 ## Installation
@@ -23,21 +22,22 @@ cleaning-messy-data/
 1. Clone the repository:
     ```bash
     git clone https://github.com/MohammedAyman89/cleaning-messy-data.git
+    cd cleaning-messy-data
     ```
 
-2. Install dependancies:
+2. Install dependencies:
     ```bash
-    pip install -r requirements.txt
+    pip install -r requirements.txt  # -r tells pip to read and install all the packages listed inside the specified file instead of installing a single package named "requirements.txt".
     ```
 
 ## Usage 
-Run the main script:
+Run the main script from the main path:
 ```bash 
 python3 src/clean_data.py
 ```
 
 ## Output
-A parquet file for the cleaned data from the python code following those cleaning steps:
+A parquet file for the cleaned data from the python code will output in /data/clean/ following those cleaning steps:
     - casing_spacing
     - turn_price_to_number
     - clean_date
