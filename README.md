@@ -4,9 +4,9 @@ The project solves a problem of messy data in data/raw/messy-data.csv, read firs
 ```text
 cleaning-messy-data/
 ├── data/                   # Raw and processed datasets
-│   ├── clean/              #Created to handle output
+│   ├── clean/              # Created to handle output
 │   └── raw/
-│       ├── messy-data.csv  #Input data
+│       └── messy-data.csv  # Input data
 ├── src/                    # Core application source code
 │   ├── inspect_data.py     # Used for investigate the data before working on it
 │   └── clean_data.py       # code for cleaning the data
