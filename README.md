@@ -16,9 +16,9 @@ cleaning-messy-data/
 ```
 
 ## Prerequisites 
-* Python 3.14.4
+* Python 3.14
 * Git
-* Python3-venv
+* python3-venv
 ## Installation
 
 1. Clone the repository:
@@ -41,11 +41,10 @@ python3 src/clean_data.py
 ```
 
 ## Output
-```text
 A parquet file for the cleaned data from the python code will output in /data/clean/ following those cleaning steps:
-    - casing_spacing
-    - turn_price_to_number
-    - clean_date
-    - quantity_to_integer
-    - remove_duplicates
-```
+
+- casing_spacing
+- turn_price_to_number
+- clean_date
+- quantity_to_integer
+- remove_duplicates
