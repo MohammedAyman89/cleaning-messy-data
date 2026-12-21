@@ -17,7 +17,8 @@ cleaning-messy-data/
 
 ## Prerequisites 
 * Python 3.14.4
-
+* Git
+* Python3-venv
 ## Installation
 
 1. Clone the repository:
