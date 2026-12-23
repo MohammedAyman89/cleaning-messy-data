@@ -1,6 +1,6 @@
 import requests
-url = "https://api.open-meteo.com/v1/forecast?latitude=30.0444&longitude=31.2357&hourly=temperature_2m&timezone=Africa%2FCairo"
-response = requests.get(url)
+url = "https://api.open-meteo.com/v1/forecast"
+response = requests.get(url, params={"latitude": 30.0444, "longitude": 31.2357, "hourly": "temperature_2m", "timezone": "Africa/Cairo"})
 if response.status_code == 200:
     print(f"Status code: {response.status_code}")
     data = response.json()
